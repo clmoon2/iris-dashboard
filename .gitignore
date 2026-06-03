@@ -21,3 +21,6 @@ artifacts/
 # Cloudflare / wrangler local state
 web/.wrangler/
 .dev.vars
+
+# Playwright MCP browser scratch output
+.playwright-mcp/
