@@ -1,0 +1,25 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["ml"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["ml"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["ml/tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["ml"]
+omit = ["ml/tests/*"]
+
+[tool.coverage.report]
+exclude_also = ['if __name__ == "__main__":']

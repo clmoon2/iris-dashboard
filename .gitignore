@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Node / frontend
+web/node_modules/
+web/dist/
+web/playwright-report/
+web/test-results/
+
+# Build artifacts & run metadata (regenerable, non-deterministic)
+artifacts/

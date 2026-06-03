@@ -1,0 +1,25 @@
+# Exact, pinned dependencies for the Iris ML pipeline (Python 3.12).
+# Regenerate the lock-equivalent with: pip install -r ml/requirements.txt
+
+# Core
+scikit-learn==1.9.0
+numpy==2.4.6
+scipy==1.17.1
+joblib==1.5.3
+threadpoolctl==3.6.0
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+attrs==26.1.0
+referencing==0.37.0
+rpds-py==2026.5.1
+
+# Tooling
+pytest==9.0.3
+pytest-cov==7.1.0
+coverage==7.14.1
+iniconfig==2.3.0
+pluggy==1.6.0
+packaging==26.2
+ruff==0.15.15
+mypy==2.1.0
+typing_extensions==4.15.0

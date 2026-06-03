@@ -1,0 +1,456 @@
+{
+  "best_model": "logistic_regression",
+  "dataset": {
+    "class_names": [
+      "setosa",
+      "versicolor",
+      "virginica"
+    ],
+    "feature_names": [
+      "sepal length (cm)",
+      "sepal width (cm)",
+      "petal length (cm)",
+      "petal width (cm)"
+    ],
+    "n_samples": 150,
+    "n_test": 45,
+    "n_train": 105,
+    "name": "iris"
+  },
+  "models": [
+    {
+      "accuracy": 0.933333,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          1
+        ],
+        [
+          0,
+          2,
+          13
+        ]
+      ],
+      "display_name": "Logistic Regression",
+      "f1_macro": 0.933259,
+      "feature_importances": [
+        -0.013333,
+        -0.002963,
+        0.522963,
+        0.134815
+      ],
+      "name": "logistic_regression",
+      "per_class": [
+        {
+          "class_name": "setosa",
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 15
+        },
+        {
+          "class_name": "versicolor",
+          "f1": 0.903226,
+          "precision": 0.875,
+          "recall": 0.933333,
+          "support": 15
+        },
+        {
+          "class_name": "virginica",
+          "f1": 0.896552,
+          "precision": 0.928571,
+          "recall": 0.866667,
+          "support": 15
+        }
+      ],
+      "precision_macro": 0.934524,
+      "recall_macro": 0.933333
+    },
+    {
+      "accuracy": 0.933333,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          3
+        ],
+        [
+          0,
+          0,
+          15
+        ]
+      ],
+      "display_name": "Decision Tree",
+      "f1_macro": 0.93266,
+      "feature_importances": [
+        0.0,
+        0.00963,
+        0.521481,
+        0.087407
+      ],
+      "name": "decision_tree",
+      "per_class": [
+        {
+          "class_name": "setosa",
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 15
+        },
+        {
+          "class_name": "versicolor",
+          "f1": 0.888889,
+          "precision": 1.0,
+          "recall": 0.8,
+          "support": 15
+        },
+        {
+          "class_name": "virginica",
+          "f1": 0.909091,
+          "precision": 0.833333,
+          "recall": 1.0,
+          "support": 15
+        }
+      ],
+      "precision_macro": 0.944444,
+      "recall_macro": 0.933333
+    },
+    {
+      "accuracy": 0.911111,
+      "confusion_matrix": [
+        [
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          1
+        ],
+        [
+          0,
+          3,
+          12
+        ]
+      ],
+      "display_name": "Random Forest",
+      "f1_macro": 0.910714,
+      "feature_importances": [
+        0.001481,
+        0.008148,
+        0.266667,
+        0.166667
+      ],
+      "name": "random_forest",
+      "per_class": [
+        {
+          "class_name": "setosa",
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 15
+        },
+        {
+          "class_name": "versicolor",
+          "f1": 0.875,
+          "precision": 0.823529,
+          "recall": 0.933333,
+          "support": 15
+        },
+        {
+          "class_name": "virginica",
+          "f1": 0.857143,
+          "precision": 0.923077,
+          "recall": 0.8,
+          "support": 15
+        }
+      ],
+      "precision_macro": 0.915535,
+      "recall_macro": 0.911111
+    }
+  ],
+  "predictions": [
+    {
+      "correct": true,
+      "index": 107,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 63,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": false,
+      "index": 133,
+      "y_pred": "versicolor",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 56,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 127,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 140,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 53,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 69,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 20,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 141,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 14,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 38,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 108,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 116,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 28,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 148,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 57,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 10,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 23,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 18,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 97,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 7,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 75,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 104,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 138,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 51,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 84,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 93,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 66,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 35,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 134,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 132,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 85,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 49,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 111,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 40,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 42,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 2,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": true,
+      "index": 43,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": false,
+      "index": 77,
+      "y_pred": "virginica",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 55,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    },
+    {
+      "correct": true,
+      "index": 22,
+      "y_pred": "setosa",
+      "y_true": "setosa"
+    },
+    {
+      "correct": false,
+      "index": 106,
+      "y_pred": "versicolor",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 147,
+      "y_pred": "virginica",
+      "y_true": "virginica"
+    },
+    {
+      "correct": true,
+      "index": 58,
+      "y_pred": "versicolor",
+      "y_true": "versicolor"
+    }
+  ]
+}
