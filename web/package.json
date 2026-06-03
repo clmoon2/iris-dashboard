@@ -11,7 +11,8 @@
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "deploy": "npx --yes wrangler@4 pages deploy dist --project-name=iris-dashboard --branch=master"
   },
   "dependencies": {
     "react": "^18.3.1",

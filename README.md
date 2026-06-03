@@ -98,6 +98,26 @@ metrics, so fabricated data is detectable.
 
 See [VERIFICATION.md](./VERIFICATION.md) for the gate-by-gate evidence.
 
+## Deployment (Cloudflare Pages)
+
+The dashboard is a static site, so it deploys to **Cloudflare Pages** with no
+server. It serves at the root of the Pages domain
+(`https://iris-dashboard.pages.dev`), so the runtime `fetch('/results.json')` and
+asset paths work unchanged.
+
+**One-off deploy from your machine** (after `wrangler login` or with
+`CLOUDFLARE_API_TOKEN`/`CLOUDFLARE_ACCOUNT_ID` exported):
+
+```bash
+make build              # produce web/dist
+cd web && npm run deploy # wrangler pages deploy dist --project-name=iris-dashboard
+```
+
+**Automated deploy** is wired in `.github/workflows/deploy.yml`: every push to
+`master` builds the site and deploys it to Cloudflare Pages. It requires two
+repository secrets — `CLOUDFLARE_API_TOKEN` (with the *Cloudflare Pages: Edit*
+permission) and `CLOUDFLARE_ACCOUNT_ID`.
+
 ## Design Decisions
 
 - **JSON as the only interface.** The ML side writes one file; the frontend

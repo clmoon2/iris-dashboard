@@ -17,3 +17,7 @@ web/test-results/
 
 # Build artifacts & run metadata (regenerable, non-deterministic)
 artifacts/
+
+# Cloudflare / wrangler local state
+web/.wrangler/
+.dev.vars
