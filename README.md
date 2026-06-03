@@ -16,24 +16,24 @@ The first time, just run:
 
 That wipes any old state, installs everything (a Python venv, the npm packages,
 and a Playwright browser), trains the models, builds the frontend, and runs every
-check. It takes a few minutes because of the installs.
+check. It takes a few minutes, mostly because of the installs.
 
 After that, the commands I actually use day to day:
 
-- `make dev` — start the dev server on http://localhost:5173
-- `make train` — re-run the models and rewrite the results JSON
-- `make verify` — run all the checks
+- `make dev` starts the dev server on http://localhost:5173
+- `make train` re-runs the models and rewrites the results JSON
+- `make verify` runs all the checks
 
 `make verify` is the important one. If it passes from a clean git tree, the project
-is good. If it fails, something is actually broken — I never weakened a check to
+is good. If it fails, something is actually broken. I never weakened a check just to
 make it go green.
 
 ## Design Decisions
 
 **One JSON file is the only thing connecting the two halves.** The models write
-`web/public/results.json`, the dashboard reads it. No API, no database, no server.
-This keeps the two sides independent and means the dashboard is just static files
-I can throw on Cloudflare Pages.
+`web/public/results.json` and the dashboard reads it. There's no API, no database,
+and no server. That keeps the two sides independent, and it means the dashboard is
+just static files I can throw on Cloudflare Pages.
 
 **The schema is defined once.** `ml/schema.py` is the source of truth for the JSON
 shape. `ml/validate.py` checks the output against it, and `web/src/types.ts` mirrors
@@ -42,27 +42,28 @@ compiler catches it.
 
 **Everything is deterministic.** Every random thing is seeded and the floats are
 rounded, so regenerating the JSON gives a byte-for-byte identical file. That's why
-one of the checks is "is the git tree still clean after regenerating" — if the
-committed results don't match a fresh run, the build fails. Anything that isn't
-deterministic (timestamps and such) goes in a gitignored file instead.
+one of the checks is "is the git tree still clean after regenerating." If the
+committed results don't match a fresh run, the build fails. Anything that genuinely
+can't be deterministic, like timestamps, goes in a gitignored file instead.
 
-**Nothing is hardcoded.** Every number comes from a real fit/predict on the actual
-dataset. There's a test that recomputes the accuracy and confusion matrix straight
-from the stored predictions and checks they match — so if I'd faked a number, it
-would fail.
+**Nothing is hardcoded.** Every number comes from a real fit and predict on the
+actual dataset. There's a test that recomputes the accuracy and confusion matrix
+straight from the stored predictions and checks they match, so if I'd faked a
+number it would fail.
 
-**The frontend is deliberately boring.** Just React function components with local
-state. No router (it's one page) and no state library (there's barely any state).
-Recharts draws the bar charts; the confusion matrix is a plain CSS grid so I didn't
-need a heatmap library. I picked permutation importance so all three models are
-compared the same way instead of using each model's own importance quirks.
+**The frontend is deliberately boring.** It's just React function components with
+local state. There's no router because it's one page, and no state library because
+there's barely any state. Recharts draws the bar charts, and the confusion matrix is
+a plain CSS grid so I didn't need a heatmap library. I went with permutation
+importance so all three models are compared the same way, instead of leaning on each
+model's own importance quirks.
 
 **Accessibility is a check, not a nice-to-have.** The confusion-matrix colors stay
-light enough that the text always has enough contrast, and the e2e test runs axe and
-fails on any serious issue.
+light enough that the text always has enough contrast, and the end-to-end test runs
+axe and fails on any serious issue.
 
 ## Layout
 
-- `ml/` — the schema, training script, validator, and tests
-- `web/` — the React + TypeScript dashboard and its end-to-end test
-- `Makefile` — install / train / build / verify / dev / clean
+- `ml/` has the schema, training script, validator, and tests
+- `web/` has the React + TypeScript dashboard and its end-to-end test
+- `Makefile` wires up install, train, build, verify, dev, and clean
